@@ -4,60 +4,9 @@ import Header from '../components/Header';
 import ChallengeCard, { Challenge } from '../components/ChallengeCard';
 import { ArrowDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { CHALLENGES } from '@/lib/constants';
 
 const Index: React.FC = () => {
-  const challenges: Challenge[] = [
-    {
-      id: 'typing',
-      title: 'Speed Typing',
-      description: 'Type as many words as possible in one minute.',
-      type: 'typing',
-      difficulty: 'medium',
-    },
-    {
-      id: 'clicking',
-      title: 'Precision Clicking',
-      description: 'Click on moving targets as quickly as you can.',
-      type: 'clicking',
-      difficulty: 'easy',
-    },
-    {
-      id: 'memory',
-      title: 'Pattern Memory',
-      description: 'Match all pairs of colors using your memory.',
-      type: 'memory',
-      difficulty: 'hard',
-    },
-    {
-      id: 'math',
-      title: 'Quick Math',
-      description: 'Solve as many simple math equations as possible.',
-      type: 'math',
-      difficulty: 'medium',
-    },
-    {
-      id: 'emoji',
-      title: 'Emoji Pictionary',
-      description: 'Guess the phrase from a sequence of emojis.',
-      type: 'emoji',
-      difficulty: 'hard',
-    },
-    {
-      id: 'word',
-      title: 'Find the Hidden Word',
-      description: 'Unscramble letters to find the hidden word.',
-      type: 'word',
-      difficulty: 'medium',
-    },
-    {
-      id: 'color',
-      title: 'Match the Colors',
-      description: 'Select the actual color, not the text displayed.',
-      type: 'color',
-      difficulty: 'easy',
-    }
-  ];
-
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
@@ -122,7 +71,7 @@ const Index: React.FC = () => {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {challenges.map((challenge, index) => (
+              {CHALLENGES.map((challenge, index) => (
                 <ChallengeCard key={challenge.id} challenge={challenge} index={index} />
               ))}
             </div>

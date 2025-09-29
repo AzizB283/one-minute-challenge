@@ -2,40 +2,18 @@
 import React, { useState, useEffect } from 'react';
 import { Smile } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { EMOJI_PUZZLES } from '@/lib/constants';
 
 interface EmojiChallengeProps {
   isActive: boolean;
   onComplete: (score: number) => void;
 }
 
-type EmojiPuzzle = {
+export type EmojiPuzzle = {
   emojis: string;
   answer: string;
   hint?: string;
 };
-
-const EMOJI_PUZZLES: EmojiPuzzle[] = [
-  { emojis: "🌍 🌪️ 🏠 👠", answer: "wizard of oz", hint: "famous movie" },
-  { emojis: "🧠 🍽️", answer: "brain food", hint: "something nutritious" },
-  { emojis: "🏃 💰", answer: "run for your money", hint: "idiom" },
-  { emojis: "🔔 🏫 👩‍🏫", answer: "school bell", hint: "heard at school" },
-  { emojis: "🔥 🧯", answer: "firefighter", hint: "profession" },
-  { emojis: "☕ 💔", answer: "coffee break", hint: "work perk" },
-  { emojis: "📱 💔 🔋", answer: "low battery", hint: "device warning" },
-  { emojis: "👁️ 🌊 🏊‍♀️", answer: "swimming pool", hint: "where people swim" },
-  { emojis: "🍎 📱 💻", answer: "apple", hint: "tech company" },
-  { emojis: "🎬 🌟", answer: "movie star", hint: "celebrity" },
-  { emojis: "🦇 👨", answer: "batman", hint: "superhero" },
-  { emojis: "🕸️ 👨", answer: "spiderman", hint: "superhero" },
-  { emojis: "☀️ 🌙", answer: "day and night", hint: "time periods" },
-  { emojis: "🏠 🏠 🏠", answer: "home sweet home", hint: "saying about residence" },
-  { emojis: "🐱 🐭", answer: "cat and mouse", hint: "classic duo" },
-  { emojis: "🐶 🦴", answer: "dog bone", hint: "pet treat" },
-  { emojis: "🌧️ 🌈", answer: "after the storm", hint: "weather idiom" },
-  { emojis: "🔑 🏰", answer: "key to the castle", hint: "idiom about access" },
-  { emojis: "⏰ 💰", answer: "time is money", hint: "business saying" },
-  { emojis: "🎮 🕹️", answer: "video game", hint: "entertainment" }
-];
 
 const EmojiChallenge: React.FC<EmojiChallengeProps> = ({ isActive, onComplete }) => {
   const [score, setScore] = useState(0);

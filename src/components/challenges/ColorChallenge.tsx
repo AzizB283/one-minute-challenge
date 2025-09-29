@@ -1,27 +1,19 @@
 
 import React, { useState, useEffect } from 'react';
 import { Palette } from 'lucide-react';
+import { COLOR_OPTIONS } from '@/lib/constants';
 
 interface ColorChallengeProps {
   isActive: boolean;
   onComplete: (score: number) => void;
 }
 
-type ColorOption = {
+export type ColorOption = {
   name: string;
   value: string;
 };
 
-const COLOR_OPTIONS: ColorOption[] = [
-  { name: 'RED', value: 'rgb(239, 68, 68)' },
-  { name: 'BLUE', value: 'rgb(59, 130, 246)' },
-  { name: 'GREEN', value: 'rgb(34, 197, 94)' },
-  { name: 'YELLOW', value: 'rgb(234, 179, 8)' },
-  { name: 'PURPLE', value: 'rgb(168, 85, 247)' },
-  { name: 'ORANGE', value: 'rgb(249, 115, 22)' },
-  { name: 'PINK', value: 'rgb(236, 72, 153)' },
-  { name: 'BROWN', value: 'rgb(120, 53, 15)' },
-];
+
 
 const ColorChallenge: React.FC<ColorChallengeProps> = ({ isActive, onComplete }) => {
   const [score, setScore] = useState(0);

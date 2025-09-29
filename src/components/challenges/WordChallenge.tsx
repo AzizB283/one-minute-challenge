@@ -2,22 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { log } from 'node:console';
+import { WORDS_CHALLENGE } from '@/lib/constants';
 
 interface WordChallengeProps {
   isActive: boolean;
   onComplete: (score: number) => void;
 }
-
-const WORDS = [
-  'REACT', 'JAVASCRIPT', 'PROGRAMMING', 'DEVELOPER', 'CODE',
-  'ALGORITHM', 'FUNCTION', 'VARIABLE', 'CHALLENGE', 'INTERFACE',
-  'COMPONENT', 'FRAMEWORK', 'MODULE', 'DATABASE', 'SERVER',
-  'CLIENT', 'WEBSITE', 'APPLICATION', 'SOFTWARE', 'BROWSER',
-  'NETWORK', 'SECURITY', 'DESIGN', 'KEYBOARD', 'MOUSE',
-  'SCREEN', 'ROUTER', 'TESTING', 'LIBRARY', 'ENGINE',
-  'GAME', 'MOBILE', 'DESKTOP', 'CONSOLE', 'CLOUD',
-  'STORAGE', 'MEMORY', 'PROCESSOR', 'GRAPHICS', 'AUDIO'
-];
 
 const WordChallenge: React.FC<WordChallengeProps> = ({ isActive, onComplete }) => {
   const [score, setScore] = useState(0);
@@ -67,16 +57,16 @@ const WordChallenge: React.FC<WordChallengeProps> = ({ isActive, onComplete }) =
 
   const getRandomWord = () => {
     // Reset used words if we've used most of them
-    if (usedWords.size >= WORDS.length - 5) {
+    if (usedWords.size >= WORDS_CHALLENGE.length - 5) {
       setUsedWords(new Set());
     }
     
     // Get words we haven't used yet
-    const availableWords = WORDS.filter(word => !usedWords.has(word));
+    const availableWords = WORDS_CHALLENGE.filter(word => !usedWords.has(word));
     
     if (availableWords.length === 0) {
       // If somehow we've used all words, just use any
-      const randomWord = WORDS[Math.floor(Math.random() * WORDS.length)];
+      const randomWord = WORDS_CHALLENGE[Math.floor(Math.random() * WORDS_CHALLENGE.length)];
       setCurrentWord(randomWord);
       setScrambledWord(scrambleWord(randomWord));
       return;

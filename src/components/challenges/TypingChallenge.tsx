@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Keyboard } from 'lucide-react';
+import { TYPING_WORDS } from '@/lib/constants';
 
 interface TypingChallengeProps {
   isActive: boolean;
@@ -15,33 +16,6 @@ const TypingChallenge: React.FC<TypingChallengeProps> = ({ isActive, onComplete 
   const [usedWords, setUsedWords] = useState<Set<string>>(new Set());
   const [hasReportedScore, setHasReportedScore] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  const words = [
-    // Original words
-    'challenge', 'minute', 'quick', 'typing', 'speed', 
-    'keyboard', 'practice', 'improve', 'skill', 'game',
-    'focus', 'rhythm', 'finger', 'position', 'accuracy',
-    'developer', 'program', 'function', 'variable', 'object',
-    'interface', 'component', 'react', 'javascript', 'typescript',
-    'database', 'algorithm', 'browser', 'framework', 'library',
-    'constant', 'promise', 'async', 'await', 'string',
-    'number', 'boolean', 'array', 'method', 'property',
-    // Additional words
-    'computer', 'network', 'system', 'hardware', 'software',
-    'virtual', 'digital', 'analog', 'binary', 'hexadecimal',
-    'encryption', 'password', 'protocol', 'server', 'client',
-    'memory', 'processor', 'storage', 'monitor', 'device',
-    'peripheral', 'input', 'output', 'graphics', 'audio',
-    'video', 'connect', 'download', 'upload', 'buffer',
-    'driver', 'kernel', 'command', 'terminal', 'console',
-    'script', 'module', 'package', 'directory', 'folder',
-    'document', 'element', 'attribute', 'syntax', 'semantic',
-    'query', 'endpoint', 'request', 'response', 'token',
-    'cookie', 'session', 'cache', 'debug', 'compile',
-    'runtime', 'version', 'update', 'patch', 'release',
-    'deploy', 'integrate', 'automate', 'optimize', 'refactor',
-    'iterate', 'agile', 'sprint', 'backlog', 'feature'
-  ];
 
   useEffect(() => {
     if (isActive) {
@@ -58,14 +32,14 @@ const TypingChallenge: React.FC<TypingChallengeProps> = ({ isActive, onComplete 
 
   const getRandomWord = () => {
     // If we've used all or most words, reset the used words
-    if (usedWords.size >= words.length - 5) {
+    if (usedWords.size >= TYPING_WORDS.length - 5) {
       setUsedWords(new Set());
     }
     
     // Get a word that hasn't been used yet
-    let availableWords = words.filter(word => !usedWords.has(word));
+    let availableWords = TYPING_WORDS.filter(word => !usedWords.has(word));
     if (availableWords.length === 0) {
-      availableWords = words; // Fallback if somehow all words were used
+      availableWords = TYPING_WORDS; // Fallback if somehow all words were used
     }
     
     const randomWord = availableWords[Math.floor(Math.random() * availableWords.length)];
